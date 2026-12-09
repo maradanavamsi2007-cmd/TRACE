@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRACE — Intelligent Recovery Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="TRACE home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>
+          <strong class="brand-name">TRACE</strong>
+          <span class="brand-sub">Intelligent Recovery Network</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="#workspace">Recovery Hub</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="nav-demo-btn">Interactive Demo</button>
+        <button type="button" class="btn btn-primary btn-sm" id="nav-auth-btn">Sign in</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">PROOF BEFORE POSSESSION · CAMPUS RECOVERY NETWORK</p>
+          <h1>Lost doesn't have to mean gone.</h1>
+          <p class="lead">
+            Find what matters. Verify what belongs to you. Recover with confidence.
+            TRACE pairs multimodal matching with protected ownership verification and accountable custodian handover.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-action="report-lost">Report a lost item</button>
+            <button type="button" class="btn btn-secondary" data-action="report-found">Report a found item</button>
+            <button type="button" class="btn btn-outline" data-action="track">Track my recovery</button>
+            <button type="button" class="btn btn-gold" data-action="demo">Explore interactive demo</button>
+          </div>
+          <div class="system-status-bar" id="system-status-bar" aria-live="polite">
+            Checking system integrations...
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Signature trust principle">
+          <div class="card-badge">SIGNATURE INNOVATION</div>
+          <h2>Proof before possession</h2>
+          <p>
+            A matching score only narrows down candidates — it never proves ownership or authorizes release.
+            Finders record private identifying details that stay hidden from public feeds, notifications, and match explanations.
+          </p>
+          <ul class="trust-list">
+            <li><strong>Private Evidence Vault:</strong> Hidden markings, stickers, or serial details remain encrypted from public views.</li>
+            <li><strong>Attempt-Limited Verification:</strong> Server-enforced challenge checks lock suspicious claims automatically.</li>
+            <li><strong>Custodian-Gated Release:</strong> Single-use hashed collection codes are verified atomically at physical handover.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="sequence-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">COORDINATED RECOVERY SEQUENCE</p>
+          <h2>Five specialized agents, one accountable workflow</h2>
+        </div>
+        <ol class="sequence-grid">
+          <li class="seq-step">
+            <span class="seq-num">01</span>
+            <h3>Intake &amp; Protection</h3>
+            <p>Intake Agent normalizes reports, strips image EXIF data, and isolates private finder evidence.</p>
+          </li>
+          <li class="seq-step">
+            <span class="seq-num">02</span>
+            <h3>Pre-Filter &amp; Match</h3>
+            <p>Matching Agent ranks candidates by category, location, and time before invoking Gemini on the top five.</p>
+          </li>
+          <li class="seq-step">
+            <span class="seq-num">03</span>
+            <h3>Ownership Challenge</h3>
+            <p>Verification Agent generates non-disclosing questions and evaluates responses with attempt limits.</p>
+          </li>
+          <li class="seq-step">
+            <span class="seq-num">04</span>
+            <h3>Custodian Decision</h3>
+            <p>An authorized campus custodian reviews evidence, resolves conflicts, and authorizes collection.</p>
+          </li>
+          <li class="seq-step">
+            <span class="seq-num">05</span>
+            <h3>Atomic Handover</h3>
+            <p>Recovery Agent validates a single-use hashed collection code and records confirmed recovery.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace-section">
+      <div class="container">
+        <div id="live-announcement" class="sr-only" role="status" aria-live="polite"></div>
+        <div id="alert-banner" class="alert-banner hidden" role="alert"></div>
+
+        <!-- Unauthenticated Gate -->
+        <div id="auth-gate" class="auth-gate card">
+          <div>
+            <p class="eyebrow">SECURE RECOVERY WORKSPACE</p>
+            <h2>Sign in or launch the isolated Jury Demonstration</h2>
+            <p class="muted">
+              Protect your reports and ownership claims with server-side session security, or explore a complete
+              campus recovery journey in our isolated demonstration sandbox.
+            </p>
+          </div>
+          <div class="auth-gate-actions">
+            <button type="button" class="btn btn-primary" id="open-auth-modal-btn">Sign in / Create account</button>
+            <button type="button" class="btn btn-gold" id="launch-demo-btn">Launch Jury Demo Sandbox</button>
+          </div>
+        </div>
+
+        <!-- Authenticated Workspace -->
+        <div id="authenticated-workspace" class="hidden">
+          <!-- Demo Banner -->
+          <div id="demo-banner" class="demo-banner hidden">
+            <div>
+              <strong>ISOLATED DEMONSTRATION SANDBOX</strong>
+              <span>Using demonstration records only — completely separated from real user data.</span>
+            </div>
+            <div class="demo-controls">
+              <span class="muted-light">Switch persona:</span>
+              <button type="button" class="btn btn-sm btn-demo" data-persona="loser">1. Claimant (Aarav)</button>
+              <button type="button" class="btn btn-sm btn-demo" data-persona="finder">2. Finder (Diya)</button>
+              <button type="button" class="btn btn-sm btn-demo" data-persona="custodian">3. Custodian</button>
+              <button type="button" class="btn btn-sm btn-outline-light" id="reset-demo-btn">Reset Demo</button>
+            </div>
+          </div>
+
+          <!-- User Bar -->
+          <div class="user-bar card">
+            <div>
+              <span class="eyebrow" id="user-role-badge">MEMBER</span>
+              <h2 id="user-greeting">Welcome</h2>
+              <p class="muted" id="user-meta"></p>
+            </div>
+            <div class="user-bar-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="refresh-all-btn">Refresh Data</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="sign-out-btn">Sign out</button>
+            </div>
+          </div>
+
+          <!-- Recovery Metrics -->
+          <div class="metrics-grid" id="metrics-grid" aria-label="Recovery metrics">
+            <div class="metric-card"><span class="metric-label">Lost Reports</span><strong id="m-lost">0</strong></div>
+            <div class="metric-card"><span class="metric-label">Found Reports</span><strong id="m-found">0</strong></div>
+            <div class="metric-card"><span class="metric-label">Potential Matches</span><strong id="m-matches">0</strong></div>
+            <div class="metric-card"><span class="metric-label">Pending Claims</span><strong id="m-pending">0</strong></div>
+            <div class="metric-card"><span class="metric-label">Awaiting Collection</span><strong id="m-awaiting">0</strong></div>
+            <div class="metric-card"><span class="metric-label">Recovered Items</span><strong id="m-recovered">0</strong></div>
+            <div class="metric-card"><span class="metric-label">Avg Recovery Time</span><strong id="m-avg-time">—</strong></div>
+          </div>
+
+          <!-- Workspace Tabs -->
+          <div class="tabs-bar" role="tablist" aria-label="Recovery workspace sections">
+            <button type="button" role="tab" class="tab-btn active" aria-selected="true" data-tab="matches">Matches &amp; Claims</button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" data-tab="my-reports">My Reports</button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" data-tab="report-lost">Report Lost</button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" data-tab="report-found">Report Found</button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" data-tab="notifications">
+              Notifications <span class="pill-count" id="notif-badge">0</span>
+            </button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" data-tab="custodian" id="tab-custodian-btn">Custodian Console</button>
+            <button type="button" role="tab" class="tab-btn" aria-selected="false" data-tab="timeline">Agent Timeline</button>
+          </div>
+
+          <!-- Tab Panels -->
+          <section id="panel-matches" class="tab-panel" role="tabpanel">
+            <div class="panel-grid">
+              <div>
+                <h3>Intelligent Candidate Matches</h3>
+                <p class="muted">Scores indicate public attribute similarity only — ownership must be verified before release.</p>
+                <div id="matches-list" class="stack"></div>
+              </div>
+              <div>
+                <h3>My Claims &amp; Ownership Verification</h3>
+                <p class="muted">Answer non-disclosing questions to prove ownership or generate your approved collection pass.</p>
+                <div id="claims-list" class="stack"></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="panel-my-reports" class="tab-panel hidden" role="tabpanel">
+            <h3>Submitted Reports &amp; Recovery Progress</h3>
+            <p class="muted">Track your active lost and found items through TRACE's coordinated workflow.</p>
+            <div id="my-reports-list" class="stack"></div>
+          </section>
+
+          <section id="panel-report-lost" class="tab-panel hidden" role="tabpanel">
+            <div class="card form-card">
+              <h3>Report a Lost Item</h3>
+              <p class="muted">Provide accurate public details so TRACE can match compatible campus found reports automatically.</p>
+              <form id="lost-form" class="form-grid" novalidate>
+                <div class="field">
+                  <label for="lost-name">Item name *</label>
+                  <input id="lost-name" name="item_name" type="text" required minlength="2" maxlength="100" placeholder="e.g., Matte Black Wireless Earbuds Case" />
+                </div>
+                <div class="field">
+                  <label for="lost-category">Category *</label>
+                  <select id="lost-category" name="category" required>
+                    <option value="electronics">Electronics</option>
+                    <option value="wallet_id">Wallet / Student ID</option>
+                    <option value="keys">Keys</option>
+                    <option value="bags">Bags &amp; Backpacks</option>
+                    <option value="documents">Documents</option>
+                    <option value="accessories">Accessories &amp; Eyewear</option>
+                    <option value="books_stationery">Books &amp; Stationery</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="lost-location">Approximate location lost *</label>
+                  <input id="lost-location" name="location" type="text" required minlength="2" maxlength="150" placeholder="e.g., Central Library 2nd Floor" />
+                </div>
+                <div class="field">
+                  <label for="lost-time">Date &amp; time lost *</label>
+                  <input id="lost-time" name="incident_at" type="datetime-local" required />
+                </div>
+                <div class="field full">
+                  <label for="lost-desc">Public description *</label>
+                  <textarea id="lost-desc" name="description" rows="3" required minlength="8" maxlength="1000" placeholder="Describe color, brand, case, or visible characteristics..."></textarea>
+                </div>
+                <div class="field full">
+                  <label for="lost-image">Optional photograph (JPEG, PNG, WebP — max 4 MB)</label>
+                  <input id="lost-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
+                </div>
+                <div class="field full">
+                  <button type="submit" class="btn btn-primary" id="lost-submit-btn">Submit Lost Report &amp; Run Matching</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section id="panel-report-found" class="tab-panel hidden" role="tabpanel">
+            <div class="card form-card">
+              <h3>Report a Found Item</h3>
+              <p class="muted">
+                Public details assist matching. <strong>Protected Ownership Evidence</strong> is kept strictly private and used only to verify the true owner.
+              </p>
+              <form id="found-form" class="form-grid" novalidate>
+                <div class="field">
+                  <label for="found-name">Item name *</label>
+                  <input id="found-name" name="item_name" type="text" required minlength="2" maxlength="100" placeholder="e.g., Black Wireless Earbuds Case" />
+                </div>
+                <div class="field">
+                  <label for="found-category">Category *</label>
+                  <select id="found-category" name="category" required>
+                    <option value="electronics">Electronics</option>
+                    <option value="wallet_id">Wallet / Student ID</option>
+                    <option value="keys">Keys</option>
+                    <option value="bags">Bags &amp; Backpacks</option>
+                    <option value="documents">Documents</option>
+                    <option value="accessories">Accessories &amp; Eyewear</option>
+                    <option value="books_stationery">Books &amp; Stationery</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="found-location">Location found *</label>
+                  <input id="found-location" name="location" type="text" required minlength="2" maxlength="150" placeholder="e.g., Central Library Reading Wing" />
+                </div>
+                <div class="field">
+                  <label for="found-time">Date &amp; time found *</label>
+                  <input id="found-time" name="incident_at" type="datetime-local" required />
+                </div>
+                <div class="field full">
+                  <label for="found-desc">Public description *</label>
+                  <textarea id="found-desc" name="description" rows="2" required minlength="8" maxlength="1000" placeholder="General appearance only — do NOT put secret stickers or serial numbers here."></textarea>
+                </div>
+                <div class="field full protected-box">
+                  <label for="found-evidence">Protected ownership evidence (private — never exposed publicly) *</label>
+                  <textarea id="found-evidence" name="private_evidence" rows="2" required minlength="6" maxlength="600" placeholder="e.g., Gold star sticker inside lid, Bluetooth name 'AaravPods', scratch near USB-C port."></textarea>
+                </div>
+                <div class="field">
+                  <label for="found-handover">Suggested safe handover point</label>
+                  <input id="found-handover" name="suggested_handover_point" type="text" maxlength="140" value="Central Campus Security Desk, Block A" />
+                </div>
+                <div class="field">
+                  <label for="found-image">Protected photograph (JPEG, PNG, WebP — max 4 MB)</label>
+                  <input id="found-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
+                </div>
+                <div class="field full">
+                  <button type="submit" class="btn btn-secondary" id="found-submit-btn">Submit Found Report &amp; Protect Evidence</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section id="panel-notifications" class="tab-panel hidden" role="tabpanel">
+            <h3>Recovery Notifications</h3>
+            <div id="notifications-list" class="stack"></div>
+          </section>
+
+          <section id="panel-custodian" class="tab-panel hidden" role="tabpanel">
+            <h3>Authorized Custodian Console</h3>
+            <p class="muted">Review ownership verification outcomes, resolve conflicting claims, approve collection, and confirm physical handover with single-use codes.</p>
+            <div id="custodian-claims-list" class="stack"></div>
+          </section>
+
+          <section id="panel-timeline" class="tab-panel hidden" role="tabpanel">
+            <h3>Coordinated Agent Activity Timeline</h3>
+            <p class="muted">Real workflow events recorded by TRACE agents. Private evidence and collection codes are never logged.</p>
+            <div id="timeline-list" class="timeline-stack"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>TRACE — Intelligent Recovery Network</strong>
+        <p class="muted">Proof before possession · Built for PromptWars × NIAT-Aurora</p>
+      </div>
+      <p class="muted">Campus deployment ready · Privacy-preserving ownership verification</p>
+    </div>
+  </footer>
+
+  <!-- Accessible Auth Dialog -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="auth-modal-title">Sign in to TRACE</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="close-auth-modal" aria-label="Close sign in dialog">Close</button>
+      </div>
+      <div class="modal-tabs">
+        <button type="button" class="tab-btn active" id="mode-login-btn">Sign in</button>
+        <button type="button" class="tab-btn" id="mode-register-btn">Create account</button>
+      </div>
+      <form id="auth-form" class="form-grid" novalidate>
+        <div class="field full hidden" id="auth-name-field">
+          <label for="auth-name">Full name</label>
+          <input id="auth-name" type="text" placeholder="Your full name" />
+        </div>
+        <div class="field full">
+          <label for="auth-email">Campus email</label>
+          <input id="auth-email" type="email" required placeholder="name@campus.edu" />
+        </div>
+        <div class="field full">
+          <label for="auth-password">Password (min 8 chars for new accounts)</label>
+          <input id="auth-password" type="password" required minlength="8" placeholder="••••••••" />
+        </div>
+        <div class="field full hidden" id="auth-unit-field">
+          <label for="auth-unit">Campus building / unit</label>
+          <input id="auth-unit" type="text" value="Main Campus" />
+        </div>
+        <div id="auth-error" class="form-error hidden full" role="alert"></div>
+        <div class="field full">
+          <button type="submit" class="btn btn-primary" id="auth-submit-btn">Sign in</button>
+        </div>
+      </form>
+      <div class="modal-footer-demo">
+        <span>Or explore without creating an account:</span>
+        <button type="button" class="btn btn-gold btn-sm" id="modal-demo-btn">Launch Isolated Jury Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>
