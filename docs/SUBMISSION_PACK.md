@@ -34,18 +34,18 @@ Live App: <ADD_VERIFIED_CLOUD_RUN_URL_AFTER_DEPLOY>
 ## 3. Cloud Shell Deployment Commands (Run in Google Cloud Shell)
 
 ```bash
-git clone https://github.com/maradanavamsi2007-cmd/TRACE.git
-cd TRACE
-PROJECT_ID=$(gcloud config get-value project)
+rm -rf TRACE && git clone https://github.com/maradanavamsi2007-cmd/TRACE.git && cd TRACE
+PROJECT_ID="project-8790df0b-a6db-4500-a1a"
+gcloud config set project "$PROJECT_ID"
 
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com firestore.googleapis.com secretmanager.googleapis.com generativelanguage.googleapis.com
-gcloud firestore databases create --location=asia-south1 --type=firestore-native
+gcloud firestore databases create --location=asia-south1 --type=firestore-native || true
 
 # Store secrets securely (never commit to git)
-openssl rand -hex 32 | gcloud secrets create TRACE_SESSION_SECRET --data-file=- --replication-policy="automatic"
-read -s -p "Gemini API Key: " GKEY && echo && printf "%s" "$GKEY" | gcloud secrets create GEMINI_API_KEY --data-file=- --replication-policy="automatic" && unset GKEY
+openssl rand -hex 32 | gcloud secrets create TRACE_SESSION_SECRET --data-file=- --replication-policy="automatic" || true
+read -s -p "Gemini API Key: " GKEY && echo && (printf "%s" "$GKEY" | gcloud secrets create GEMINI_API_KEY --data-file=- --replication-policy="automatic" || printf "%s" "$GKEY" | gcloud secrets versions add GEMINI_API_KEY --data-file=-) && unset GKEY
 
-gcloud iam service-accounts create trace-runner --display-name="TRACE Cloud Run Runtime"
+gcloud iam service-accounts create trace-runner --display-name="TRACE Cloud Run Runtime" || true
 gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:trace-runner@${PROJECT_ID}.iam.gserviceaccount.com" --role="roles/datastore.user"
 gcloud secrets add-iam-policy-binding GEMINI_API_KEY --member="serviceAccount:trace-runner@${PROJECT_ID}.iam.gserviceaccount.com" --role="roles/secretmanager.secretAccessor"
 gcloud secrets add-iam-policy-binding TRACE_SESSION_SECRET --member="serviceAccount:trace-runner@${PROJECT_ID}.iam.gserviceaccount.com" --role="roles/secretmanager.secretAccessor"
