@@ -1,3 +1,19 @@
+[project]
+name = "trace-recovery"
+version = "1.0.0"
+description = "TRACE — Intelligent Recovery Network"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0,<0.120.0",
+  "uvicorn[standard]>=0.30.6,<0.35.0",
+  "pydantic>=2.8.2,<3.0.0",
+  "python-dotenv>=1.0.1,<2.0.0",
+  "pillow>=11.0.0,<13.0.0",
+  "httpx>=0.28.1,<1.0.0",
+  "google-genai>=1.5.0,<2.0.0",
+  "google-cloud-firestore>=2.20.0,<3.0.0",
+]
+
 [tool.ruff]
 line-length = 110
 target-version = "py313"
