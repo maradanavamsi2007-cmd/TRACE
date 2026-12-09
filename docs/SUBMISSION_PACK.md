@@ -24,17 +24,17 @@ Our answer is **Proof before possession**:
 
 Lost doesn't have to mean gone.
 
-GitHub: <ADD_PUBLIC_GITHUB_URL_AFTER_PUSH>  
+GitHub: https://github.com/maradanavamsi2007-cmd/TRACE.git  
 Live App: <ADD_VERIFIED_CLOUD_RUN_URL_AFTER_DEPLOY>
 
 #PromptWars #NIATAurora #GoogleCloud #GeminiAPI #CloudRun #Firestore #FastAPI #AI
 
 ---
 
-## 3. Cloud Shell Deployment Commands (When Ready)
+## 3. Cloud Shell Deployment Commands (Run in Google Cloud Shell)
 
 ```bash
-git clone <YOUR_PUBLIC_GITHUB_URL>
+git clone https://github.com/maradanavamsi2007-cmd/TRACE.git
 cd TRACE
 PROJECT_ID=$(gcloud config get-value project)
 
